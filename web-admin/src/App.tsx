@@ -10,6 +10,9 @@ import { LeadsPage } from './pages/LeadsPage';
 import { LeadDetailPage } from './pages/LeadDetailPage';
 import { ClientsPage } from './pages/ClientsPage';
 import { LandingPagesPage } from './pages/LandingPagesPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { MarketResearchPage } from './pages/MarketResearchPage';
+import { AdsPage } from './pages/AdsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,6 +75,36 @@ function App() {
               <ProtectedRoute>
                 <AdminLayout>
                   <LandingPagesPage />
+                </AdminLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/market"
+            element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <MarketResearchPage />
+                </AdminLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/ads"
+            element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <AdsPage />
+                </AdminLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/settings"
+            element={
+              <ProtectedRoute>
+                <AdminLayout>
+                  <SettingsPage />
                 </AdminLayout>
               </ProtectedRoute>
             }

@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
 import { createLandingPage, getLandingPages, getLandingPageById, updateLandingPage } from '../services/landingPageService';
+import { renderLandingPageToHtml } from '../services/seoService';
+import { createQueue } from '../../lib/queue';
 import { logger } from '../../lib/logger';
 import { AuthRequest } from '../middleware/auth';
 
@@ -75,3 +77,30 @@ export async function updateLandingPageHandler(req: AuthRequest, res: Response) 
   }
 }
 
+export async function previewLandingPage(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+    const html = await renderLandingPageToHtml(id);
+    res.setHeader('Content-Type', 'text/html');
+    return res.send(html);
+  } catch (err) {
+    logger.error({ err }, 'Error previewing landing page');
+    return res.status(500).json({ error: 'Failed to preview landing page' });
+  }
+}
+
+export async function publishLandingPage(req: AuthRequest, res: Response) {
+  try {
+    const { id } = req.params;
+    
+    // Enqueue publish job
+    const { queue } = createQueue('seo-page-publish');
+    await queue.add('publish', { landingPageId: id }, { jobId: `publish-${id}` });
+
+    logger.info({ landingPageId: id }, 'Publish job enqueued');
+    return res.json({ success: true, message: 'Publish job enqueued' });
+  } catch (err) {
+    logger.error({ err }, 'Error enqueueing publish job');
+    return res.status(500).json({ error: 'Failed to enqueue publish job' });
+  }
+}

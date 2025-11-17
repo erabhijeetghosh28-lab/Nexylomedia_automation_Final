@@ -1,5 +1,6 @@
 import { startLeadAiEnrichWorker } from './leadAiEnrichWorker';
 import { startLeadScoreWorker } from './leadScoreWorker';
+import { startSeoPagePublishWorker } from './seoPagePublishWorker';
 import { logger } from '../lib/logger';
 
 export function startAllWorkers() {
@@ -7,6 +8,7 @@ export function startAllWorkers() {
   
   startLeadAiEnrichWorker();
   startLeadScoreWorker();
+  startSeoPagePublishWorker();
   
   logger.info('All workers started');
 }
